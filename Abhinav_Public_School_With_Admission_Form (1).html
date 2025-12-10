@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhinav Public School</title>
+<style>
+    *{ margin:0; padding:0; box-sizing:border-box; font-family:Arial, sans-serif; }
+    header{ background:#003c86; color:white; padding:18px 40px; display:flex; justify-content:space-between; align-items:center; }
+    header h2{ font-size:26px; }
+    nav a{ color:white; margin:0 15px; text-decoration:none; font-size:17px; font-weight:bold; }
+    nav a:hover{ color:#ffd700; }
+    .hero{ background:url('https://images.pexels.com/photos/256395/pexels-photo-256395.jpeg') center/cover no-repeat; height:70vh; display:flex; justify-content:center; align-items:center; text-align:center; color:white; flex-direction:column;}
+    .hero h1{ font-size:45px; text-shadow:0 0 10px black; }
+    .hero p{ margin-top:10px; font-size:20px; width:60%; }
+    .hero button{ margin-top:20px; padding:12px 25px; background:#ffd700; border:none; font-size:18px; cursor:pointer; border-radius:6px; font-weight:bold; }
+
+    section{ padding:50px; text-align:center; }
+    h2{ font-size:30px; color:#003c86; margin-bottom:15px; }
+
+    .course-grid{ display:flex; justify-content:center; flex-wrap:wrap; gap:30px; margin-top:30px; }
+    .card{ width:260px; background:white; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.2); transition:.3s; }
+    .card:hover{ transform:translateY(-5px); }
+
+    /* Admission Form */
+    .form-box{ width:60%; margin:auto; background:white; padding:30px; border-radius:10px; box-shadow:0 0 10px gray; }
+    input, select, textarea{
+        width:100%; padding:10px; margin:10px 0;
+        border-radius:6px; border:1px solid gray; font-size:16px;
+    }
+    button.submit-btn{
+        padding:12px 25px; background:#003c86; border:none; color:white;
+        font-size:18px; border-radius:6px; cursor:pointer;
+    }
+
+    /* Contact */
+    .contact p{ font-size:18px; margin:8px; }
+    footer{ background:#002756; color:white; text-align:center; padding:15px; }
+
+    /* Chatbot */
+    #chat-btn{ position:fixed; bottom:20px; right:25px; background:#003c86; color:white; padding:12px 20px; border:none; border-radius:40px; cursor:pointer; font-size:16px; }
+    #chatbot-box{ width:300px; height:400px; background:white; box-shadow:0 0 15px gray; border-radius:10px; position:fixed; bottom:80px; right:25px; display:none; flex-direction:column; }
+    #chat-header{ background:#003c86; color:white; padding:10px; text-align:center; border-radius:10px 10px 0 0;}
+    #chat-area{ flex:1; padding:10px; overflow-y:auto; font-size:14px; }
+    #chat-input{ border:none; width:72%; padding:8px; outline:none; }
+    #send-btn{ width:26%; border:none; background:#003c86; color:white; }
+</style>
+</head>
+<body>
+
+<header><h2>Abhinav Public School</h2>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#courses">Courses</a>
+<a href="#admission">Admission</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Welcome to Abhinav Public School</h1>
+<p>Quality education, modern learning & holistic development for every child.</p>
+<button onclick="document.getElementById('admission').scrollIntoView({ behavior:'smooth'});">Apply for Admission</button>
+</div>
+
+<section id="about"><h2>About Us</h2><p>We offer education from Nursery to Class 12 focusing on academics, sports & overall growth.</p></section>
+
+<section id="courses"><h2>Courses Offered</h2>
+<div class="course-grid">
+<div class="card"><h3>Science Stream</h3><p>PCM, PCB available</p></div>
+<div class="card"><h3>Commerce Stream</h3><p>Accounts, Business, Eco, Maths</p></div>
+<div class="card"><h3>Humanities Stream</h3><p>History, PolSci, Psychology</p></div>
+<div class="card"><h3>Activities</h3><p>Sports, Music, Art</p></div>
+</div>
+</section>
+
+<!-- Admission Form -->
+<section id="admission">
+<h2>Admission Inquiry Form</h2>
+<div class="form-box">
+<form onsubmit="alert('Form Submitted Successfully! We Will Contact You Soon.'); return false;">
+<input type="text" placeholder="Student Name" required>
+<input type="text" placeholder="Parent Name" required>
+<input type="number" placeholder="Mobile Number" required>
+<select required>
+<option value="">Select Class</option>
+<option>Nursery</option><option>KG</option><option>1st</option><option>2nd</option>
+<option>3rd</option><option>4th</option><option>5th</option><option>6th</option>
+<option>7th</option><option>8th</option><option>9th</option><option>10th</option>
+<option>11th</option><option>12th</option>
+</select>
+<textarea placeholder="Message (optional)" rows="4"></textarea>
+<button class="submit-btn">Submit Inquiry</button>
+</form>
+</div>
+</section>
+
+<section id="contact"><h2>Contact Us</h2>
+<p><b>Address:</b> Near Green Park, New Delhi</p>
+<p><b>Email:</b> info@abhinavschool.com</p>
+<p><b>Phone:</b> +91-9911108998</p>
+</section>
+
+<footer>© 2025 Abhinav Public School. All Rights Reserved.</footer>
+
+<button id="chat-btn" onclick="toggleChat()">💬 Chat</button>
+<div id="chatbot-box"><div id="chat-header">School Chatbot</div><div id="chat-area"></div>
+<div style="display:flex;"><input id="chat-input" placeholder="Ask something..."><button id="send-btn" onclick="sendMsg()">Send</button></div></div>
+
+<script>
+function toggleChat(){ let box=document.getElementById("chatbot-box"); box.style.display = (box.style.display=="none") ? "flex" : "none"; }
+function sendMsg(){ let input=document.getElementById("chat-input"); let chat=document.getElementById("chat-area"); let msg=input.value.trim(); if(msg=="") return; chat.innerHTML+="<p><b>You:</b> "+msg+"</p>"; 
+let reply="Please contact school office for details.";
+if(msg.includes("hello")||msg.includes("hi")) reply="Hello! How can I help you?";
+else if(msg.includes("admission")) reply="You can fill the admission form above 🔼";
+else if(msg.includes("fees")) reply="Fee structure varies by class. Visit school office.";
+else if(msg.includes("contact")) reply="You can contact us at +91-9911108998";
+chat.innerHTML+="<p><b>Bot:</b> "+reply+"</p>"; input.value=""; chat.scrollTop=chat.scrollHeight;}
+</script>
+
+</body>
+</html>
